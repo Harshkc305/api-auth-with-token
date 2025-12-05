@@ -10,6 +10,11 @@ const AdminCheckAdmin=(req,res,next)=>{
         }
         try{
             const decoded= jwt.verify(token,process.env.JWT_SECRET_ADMIN)
+            if(decoded.role!=="admin"){
+                return res.status(403).json({ 
+                    message: "Access denied. Admin only." 
+                });
+            }
             req.user=decoded
     
         }catch(error){

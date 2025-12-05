@@ -11,7 +11,7 @@ class apiController{
 
     async Register(req,res){
         try{
-            const {name, email, password}=req.body;
+            const {name, email, password, role}=req.body;
             if(!name||!email||!password){
                 return res.status(400).json({
                     message:"all field ars required"
@@ -31,6 +31,7 @@ class apiController{
                 name,
                 email,
                 password:hashpassword,
+                role: role || "user"
             })
 
             const user=await userdata.save();
@@ -170,8 +171,8 @@ class apiController{
                 _id:existinguser._id,
                 name:existinguser.name,
                 email:existinguser.email,
-                isAdmin:existinguser.isAdmin
-            },existinguser.isAdmin? process.env.JWT_SECRET_ADMIN:process.env.JWT_SECRET,{expiresIn:"1h"})
+                role:existinguser.role
+            },existinguser.role==="admin" ? process.env.JWT_SECRET_ADMIN:process.env.JWT_SECRET,{expiresIn:"1h"})
 
 
             return res.status(200).json({
